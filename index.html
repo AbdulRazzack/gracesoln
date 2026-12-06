@@ -1,12 +1,11 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grace Solutions</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Grace Solutions is a UK tech partner for small businesses: websites, automations, point of sale and IT support at fixed, published prices.">
+<meta name="description" content="Grace Solutions is a UK tech partner for small businesses: websites, automations, CCTV, fire alarms, access control and IT support at fixed prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: calm ink-teal brand band up top, then a light working page of package "tickets" priced like till receipts, ending in a single enquiry desk. */
 :root {
   --bg: #f4f6f5;
   --surface: #ffffff;
@@ -88,8 +87,8 @@ p { margin: 0; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero .lede { color: color-mix(in srgb, var(--brand-ink) 78%, transparent); margin-top: 20px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.hero-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 36px; font-size: 14px; color: color-mix(in srgb, var(--brand-ink) 75%, transparent); }
-.hero-facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 9px; vertical-align: 2px; }
+.hero-benefits { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 36px; font-size: 14px; color: color-mix(in srgb, var(--brand-ink) 75%, transparent); }
+.hero-benefits span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 9px; vertical-align: 2px; }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-block: 48px 64px; } }
 
 /* Receipt */
@@ -111,75 +110,108 @@ section.block + section.block { border-top: 1px solid var(--line); }
 .sec-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 700; }
 @media (max-width: 640px) { section.block { padding-block: 60px; } }
 
-/* Service lines overview */
-.lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+/* Service lines — accordion cards */
+.lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 1000px) { .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .lines { grid-template-columns: 1fr; } }
-.line-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
-.line-card:hover { border-color: var(--icon); transform: translateY(-2px); }
-.line-card svg { width: 36px; height: 36px; color: var(--icon); }
-.line-card h3 { font-size: 1.3rem; }
-.line-card p { color: var(--muted); font-size: 15px; flex: 1; }
-.line-card .from { font-family: var(--mono); font-size: 13px; color: var(--ink); border-top: 1px dashed var(--line); padding-top: 12px; display: flex; justify-content: space-between; }
+.line-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .15s ease; }
+.line-card[data-open="true"] { border-color: var(--icon); }
+.service-trigger { background: none; border: none; padding: 24px; cursor: pointer; color: var(--ink); width: 100%; text-align: left; display: grid; grid-template-columns: 36px 1fr 16px; grid-template-rows: auto auto; gap: 4px 12px; align-items: center; }
+.service-trigger:hover { background: var(--sunk); }
+.service-trigger svg { grid-row: 1 / 3; color: var(--icon); width: 36px; height: 36px; }
+.service-title { font: 700 1.3rem/1.2 var(--display); letter-spacing: -0.015em; }
+.service-punch { font-size: 14px; color: var(--muted); grid-column: 2; }
+.service-chevron { width: 10px; height: 10px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s ease; grid-row: 1 / 3; grid-column: 3; justify-self: center; align-self: center; }
+.service-trigger[aria-expanded="true"] .service-chevron { transform: rotate(-135deg); }
+.service-body { overflow: hidden; transition: max-height .3s ease; }
+.service-body-inner { padding: 0 24px 24px; border-top: 1px dashed var(--line); }
+.service-body p { color: var(--muted); font-size: 15px; padding-top: 14px; }
+.service-body ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.service-body li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.service-body li::before { content: ""; width: 10px; height: 6px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); margin-top: 7px; }
+.service-cta { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--icon); text-decoration: none; }
+.service-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Packages */
-.pkg-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
-.pkg-nav a { font-size: 14px; font-weight: 500; text-decoration: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
-.pkg-nav a:hover { border-color: var(--ink); }
-.pkg-group { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding-block: 40px; border-top: 1px solid var(--line); }
-.pkg-group:first-of-type { border-top: 0; padding-top: 0; }
-.pkg-intro h3 { font-size: 1.6rem; margin-bottom: 10px; }
-.pkg-intro p { color: var(--muted); font-size: 15px; }
-.pkg-intro .note { margin-top: 16px; font-size: 13.5px; padding: 12px 14px; background: var(--sunk); border-radius: 8px; color: var(--ink); }
-@media (max-width: 900px) { .pkg-group { grid-template-columns: 1fr; gap: 24px; } }
-.pkgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1100px) { .pkgs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .pkgs { grid-template-columns: 1fr; } }
-.pkg { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden; }
-.pkg-top { padding: 22px 22px 18px; border-bottom: 1px dashed var(--line); display: grid; gap: 6px; }
-.pkg-top h4 { font-size: 1.2rem; }
-.pkg-price { font-family: var(--mono); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.pkg-price small { font-size: 12px; color: var(--muted); font-weight: 400; letter-spacing: 0; margin-left: 4px; }
-.pkg-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Packages — 2-level accordion */
+.pkg-accordion-row { border-top: 1px solid var(--line); }
+.pkg-accordion-row:first-child { border-top: 0; }
+.pkg-cat-trigger { background: none; border: none; width: 100%; padding: 24px 0; cursor: pointer; color: var(--ink); display: grid; grid-template-columns: 32px 1fr auto 20px; gap: 0 16px; align-items: center; text-align: left; }
+.pkg-cat-trigger:hover .pkg-cat-name { text-decoration: underline; text-underline-offset: 3px; }
+.pkg-cat-icon { display: flex; align-items: center; }
+.pkg-cat-icon svg { width: 24px; height: 24px; color: var(--icon); }
+.pkg-cat-name { font: 700 1.25rem/1.2 var(--display); letter-spacing: -0.015em; display: block; }
+.pkg-cat-tagline { font-size: 14px; color: var(--muted); display: block; margin-top: 3px; }
+.pkg-cat-count { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 520px) { .pkg-cat-count { display: none; } }
+.pkg-cat-chevron { width: 10px; height: 10px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s ease; justify-self: center; }
+.pkg-cat-trigger[aria-expanded="true"] .pkg-cat-chevron { transform: rotate(-135deg); }
+.pkg-cat-body { overflow: hidden; transition: max-height .35s ease; }
+.pkg-cat-intro { color: var(--muted); font-size: 15px; padding-bottom: 20px; max-width: 68ch; }
+.pkg-tier-row { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 32px; }
+.pkg-tier-item + .pkg-tier-item { border-top: 1px solid var(--line); }
+.pkg-tier-trigger { background: var(--surface); border: none; width: 100%; padding: 18px 20px; cursor: pointer; color: var(--ink); display: grid; grid-template-columns: 1fr auto 16px; gap: 0 16px; align-items: center; text-align: left; }
+.pkg-tier-trigger:hover { background: var(--sunk); }
+.pkg-tier-name { font: 600 1.05rem/1.2 var(--body); }
+.pkg-tier-hint { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 520px) { .pkg-tier-hint { display: none; } }
+.pkg-tier-chevron { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s ease; justify-self: center; }
+.pkg-tier-trigger[aria-expanded="true"] .pkg-tier-chevron { transform: rotate(-135deg); }
+.pkg-tier-body { overflow: hidden; transition: max-height .28s ease; background: var(--sunk); }
+.pkg-tier-body-inner { padding: 16px 20px 20px; display: grid; gap: 10px; }
+.pkg-tier-body p { color: var(--muted); font-size: 15px; }
+.pkg-tier-body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.pkg-tier-body li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.pkg-tier-body li::before { content: ""; width: 10px; height: 6px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); margin-top: 7px; }
+.pkg-tier-price { font-family: var(--mono); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
+.pkg-tier-price small { font-size: 12px; color: var(--muted); font-weight: 400; letter-spacing: 0; margin-left: 4px; }
 .chip { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border-radius: 4px; background: var(--brand-soft); color: var(--ink); }
 .chip.accent { background: var(--accent-soft); }
-.pkg-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.pkg-body > p { font-size: 15px; }
-.pkg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14px; color: var(--muted); }
-.pkg li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
-.pkg li::before { content: ""; width: 10px; height: 6px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); margin-top: 7px; }
-.pkg .btn { margin-top: auto; width: 100%; padding: 12px 16px; font-size: 14px; }
+.pkg-meta { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* Retainers */
-.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-@media (max-width: 900px) { .tiers { grid-template-columns: 1fr; } }
-.tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 18px; position: relative; }
-.tier.featured { border: 2px solid var(--icon); }
-.tier .badge { position: absolute; top: -12px; left: 24px; background: var(--accent); color: var(--accent-ink); font: 600 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; }
-.tier h3 { font-size: 1.5rem; }
-.tier .best { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
-.tier .fee { font-family: var(--mono); font-size: 2.1rem; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.tier .fee small { font-size: 13px; color: var(--muted); letter-spacing: 0; font-weight: 400; }
-.tier dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; padding-block: 14px; border-block: 1px dashed var(--line); }
-.tier dt { color: var(--muted); }
-.tier dd { margin: 0; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
-.tier ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; flex: 1; }
-.tier li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
-.tier li::before { content: ""; width: 10px; height: 6px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); margin-top: 7px; }
+/* Retainers — 3-column accordion */
+.retainer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+@media (max-width: 900px) { .retainer-grid { grid-template-columns: 1fr; } }
+.retainer-item { background: var(--surface); transition: opacity .25s ease; }
+.retainer-item + .retainer-item { border-left: 1px solid var(--line); }
+@media (max-width: 900px) { .retainer-item + .retainer-item { border-left: 0; border-top: 1px solid var(--line); } }
+.retainer-featured { background: color-mix(in srgb, var(--brand-soft) 30%, var(--surface)); }
+.retainer-grid:has(.retainer-trigger[aria-expanded="true"]) .retainer-item:not(:has(.retainer-trigger[aria-expanded="true"])) { opacity: 0.35; }
+.retainer-grid:has(.retainer-trigger[aria-expanded="true"]) .retainer-item:not(:has(.retainer-trigger[aria-expanded="true"])):hover { opacity: 1; }
+.retainer-trigger { background: none; border: none; padding: 24px 24px 20px; cursor: pointer; color: var(--ink); width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.retainer-trigger:hover { background: var(--sunk); }
+.retainer-name { font: 700 1.3rem/1.2 var(--display); letter-spacing: -0.015em; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.retainer-badge { font-family: var(--body); font-size: 11px; font-weight: 600; padding: 3px 8px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; }
+.retainer-tagline { font-size: 14px; color: var(--muted); }
+.retainer-chevron { display: inline-block; width: 10px; height: 10px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s ease; flex: none; margin-top: 6px; }
+.retainer-trigger[aria-expanded="true"] .retainer-chevron { transform: rotate(-135deg); }
+.retainer-body { overflow: hidden; transition: max-height .3s ease; }
+.retainer-detail { padding: 0 24px 24px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 14px; }
+.retainer-detail .fee { font-family: var(--mono); font-size: 2rem; font-weight: 500; letter-spacing: -0.03em; padding-top: 16px; }
+.retainer-detail .fee small { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+.retainer-detail dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 16px; font-size: 14px; padding-block: 12px; border-block: 1px dashed var(--line); }
+.retainer-detail dt { color: var(--muted); }
+.retainer-detail dd { margin: 0; font-weight: 500; text-align: right; }
+.retainer-detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14px; color: var(--muted); }
+.retainer-detail li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+.retainer-detail li::before { content: ""; width: 10px; height: 6px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); margin-top: 7px; }
+.retainer-detail .btn { width: 100%; padding: 12px 16px; font-size: 14px; display: flex; justify-content: center; }
 .terms { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .terms { grid-template-columns: 1fr; } }
 .terms div { font-size: 14px; color: var(--muted); }
 .terms strong { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 2px; }
 
-/* Process */
+/* Process — accordion steps */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: s; }
 @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } }
 @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
-.steps li { counter-increment: s; padding-right: 24px; display: grid; gap: 8px; align-content: start; }
-.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--accent); border-top: 2px solid var(--ink); padding-top: 14px; }
-.steps h3 { font-size: 1.2rem; }
-.steps p { color: var(--muted); font-size: 15px; }
+.step-item { counter-increment: s; padding-right: 24px; display: grid; gap: 0; align-content: start; }
+.step-item::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--accent); border-top: 2px solid var(--ink); padding-top: 14px; display: block; margin-bottom: 8px; }
+.step-trigger { background: none; border: none; padding: 0; cursor: pointer; font: 700 1.2rem/1.2 var(--display); color: var(--ink); text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; letter-spacing: -0.015em; }
+.step-trigger::after { content: ""; display: inline-block; width: 10px; height: 10px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s ease; flex: none; }
+.step-trigger[aria-expanded="true"]::after { transform: rotate(-135deg); }
+.step-body { overflow: hidden; transition: max-height .28s ease; }
+.step-body p { color: var(--muted); font-size: 15px; padding-top: 10px; }
 
 /* Who */
 .who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -291,15 +323,15 @@ footer a:hover { opacity: 1; text-decoration: underline; }
     <div class="wrap">
       <div>
         <p class="eyebrow" style="color:color-mix(in srgb, var(--brand-ink) 65%, transparent)">Tech partner for UK small businesses</p>
-        <h1 style="margin-top:16px">One partner for your website, your till, your admin and your <em>IT</em>.</h1>
-        <p class="lede">Grace Solutions builds websites, automates repetitive admin, sets up point-of-sale systems and keeps your tech running. Fixed prices, written scope, plain English.</p>
+        <h1 style="margin-top:16px">One partner for your website, your security, your admin and your <em>IT</em>.</h1>
+        <p class="lede">Websites, automations, security systems and IT support — from one team, at fixed prices, in plain English.</p>
         <div class="hero-ctas">
           <a class="btn btn-accent" href="#enquire">Tell us what you need</a>
-          <a class="btn btn-ghost" href="#packages">See packages and prices</a>
+          <a class="btn btn-ghost" href="#packages">See packages</a>
         </div>
-        <div class="hero-facts">
-          <span>Fixed-price packages from £495</span>
-          <span>Monthly support from £295</span>
+        <div class="hero-benefits">
+          <span>Written scope before we start</span>
+          <span>One team across all your tech</span>
           <span>Reply within 1 business day</span>
         </div>
       </div>
@@ -307,7 +339,7 @@ footer a:hover { opacity: 1; text-decoration: underline; }
         <div class="r-head"><strong>GRACE SOLUTIONS</strong>Your tech, sorted</div>
         <div class="r-row"><span>Business website</span><b class="r-tick">✓ live</b></div>
         <div class="r-row"><span>Web form → CRM → email</span><b class="r-tick">✓ automated</b></div>
-        <div class="r-row"><span>Till linked to stock</span><b class="r-tick">✓ synced</b></div>
+        <div class="r-row"><span>CCTV and door access</span><b class="r-tick">✓ secured</b></div>
         <div class="r-row"><span>Xero daily sales</span><b class="r-tick">✓ automatic</b></div>
         <div class="r-row"><span>Backups and Wi-Fi</span><b class="r-tick">✓ checked</b></div>
         <div class="r-row r-total"><span>Hours of admin saved</span><b>every week</b></div>
@@ -320,34 +352,107 @@ footer a:hover { opacity: 1; text-decoration: underline; }
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">What we do</p>
-        <h2>Four services that work better together</h2>
-        <p class="lede">A new website leads to booking and invoice automations. A new till leads to stock and accounts that update themselves. Use one service or all four, with one team who already knows your setup.</p>
+        <h2>All the tech your business needs, from one team</h2>
+        <p class="lede">Use one service or all six — the same team handles everything, so nothing falls through the gaps.</p>
       </div>
       <div class="lines">
-        <a class="line-card" href="#pkg-automations">
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="10" height="8" rx="2"/><rect x="23" y="5" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><path d="M13 9h10M8 13v6a3 3 0 0 0 3 3h3M28 13v6a3 3 0 0 1-3 3h-3"/></svg>
-          <h3>Automations</h3>
-          <p>Connect the tools you already pay for so enquiries, invoices and reports move on their own.</p>
-          <span class="from"><span>From</span><span>£750</span></span>
-        </a>
-        <a class="line-card" href="#pkg-websites">
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="3"/><path d="M3 12h30M8 9h.01M11 9h.01M9 18h10M9 23h6M24 18h4v6h-4z"/></svg>
-          <h3>Websites</h3>
-          <p>Fast, mobile-friendly sites and online shops that bring in enquiries and are easy to update.</p>
-          <span class="from"><span>From</span><span>£1,495</span></span>
-        </a>
-        <a class="line-card" href="#pkg-pos">
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30h24M9 30l2-10h14l2 10"/><rect x="10" y="4" width="16" height="12" rx="2"/><path d="M14 8h8M14 12h4"/></svg>
-          <h3>Point of sale</h3>
-          <p>The right till for your business, set up, installed and linked to your website, stock and accounts.</p>
-          <span class="from"><span>From</span><span>£950</span></span>
-        </a>
-        <a class="line-card" href="#pkg-support">
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20v-4a10 10 0 0 1 20 0v4"/><rect x="5" y="19" width="6" height="9" rx="2"/><rect x="25" y="19" width="6" height="9" rx="2"/><path d="M28 28c0 2-2 4-6 4h-3"/></svg>
-          <h3>Tech support</h3>
-          <p>Health checks, fixes and ongoing support for devices, accounts, backups, Wi-Fi and security.</p>
-          <span class="from"><span>From</span><span>£75/hr</span></span>
-        </a>
+
+        <div class="line-card">
+          <button class="service-trigger" aria-expanded="false" aria-controls="svc-automations">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="10" height="8" rx="2"/><rect x="23" y="5" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><path d="M13 9h10M8 13v6a3 3 0 0 0 3 3h3M28 13v6a3 3 0 0 1-3 3h-3"/></svg>
+            <span class="service-title">Automations</span>
+            <span class="service-punch">Stop copying data between apps.</span>
+            <span class="service-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="service-body" id="svc-automations" hidden>
+            <div class="service-body-inner">
+              <p>Connect your forms, inbox, CRM, calendar and accounts so the busywork happens by itself.</p>
+              <ul><li>Workflow design and build</li><li>Tools set up on your own accounts</li><li>Plain-English handover guide</li></ul>
+              <a class="service-cta" href="#pkg-automations">See automation packages →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-card">
+          <button class="service-trigger" aria-expanded="false" aria-controls="svc-websites">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="3"/><path d="M3 12h30M8 9h.01M11 9h.01M9 18h10M9 23h6M24 18h4v6h-4z"/></svg>
+            <span class="service-title">Websites</span>
+            <span class="service-punch">Fast, mobile-ready, yours to edit.</span>
+            <span class="service-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="service-body" id="svc-websites" hidden>
+            <div class="service-body-inner">
+              <p>Sites and online shops that bring in enquiries and are easy to update yourself.</p>
+              <ul><li>Mobile-friendly design</li><li>Booking, quote or shop features</li><li>Basic SEO and analytics set up</li></ul>
+              <a class="service-cta" href="#pkg-websites">See website packages →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-card">
+          <button class="service-trigger" aria-expanded="false" aria-controls="svc-cctv">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="20" height="12" rx="2"/><path d="M23 16l9-4.5V24.5L23 20"/><circle cx="13" cy="18" r="2.5"/></svg>
+            <span class="service-title">CCTV</span>
+            <span class="service-punch">See what's happening, anywhere.</span>
+            <span class="service-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="service-body" id="svc-cctv" hidden>
+            <div class="service-body-inner">
+              <p>HD cameras with remote access and cloud storage, installed and configured on day one.</p>
+              <ul><li>Independent system recommendation</li><li>Remote viewing app on your phone</li><li>Cloud and local recording options</li></ul>
+              <a class="service-cta" href="#pkg-cctv">See CCTV packages →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-card">
+          <button class="service-trigger" aria-expanded="false" aria-controls="svc-fire">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 24H8l3-9V12a7 7 0 1 1 14 0v3l3 9z"/><path d="M15.3 24a3 3 0 0 0 5.4 0"/></svg>
+            <span class="service-title">Fire Alarm Systems</span>
+            <span class="service-punch">Stay compliant, stay protected.</span>
+            <span class="service-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="service-body" id="svc-fire" hidden>
+            <div class="service-body-inner">
+              <p>BS 5839-compliant installations for any size of premises, with commissioning certificates included.</p>
+              <ul><li>Full design, supply and install</li><li>Detectors, call points and sounders</li><li>Commissioning certificate provided</li></ul>
+              <a class="service-cta" href="#pkg-fire">See fire alarm packages →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-card">
+          <button class="service-trigger" aria-expanded="false" aria-controls="svc-access">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="17" width="20" height="14" rx="2"/><path d="M13 17v-5a5 5 0 0 1 10 0v5"/><circle cx="18" cy="24" r="2"/><path d="M18 26v3"/></svg>
+            <span class="service-title">Access Control</span>
+            <span class="service-punch">Control who gets in and when.</span>
+            <span class="service-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="service-body" id="svc-access" hidden>
+            <div class="service-body-inner">
+              <p>Fobs, keypads, intercoms and audit logs — manage entry remotely from your phone or browser.</p>
+              <ul><li>Door strikes, mag-locks and readers</li><li>Audit log of every entry and exit</li><li>Time-zone rules for staff hours</li></ul>
+              <a class="service-cta" href="#pkg-access">See access control packages →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-card">
+          <button class="service-trigger" aria-expanded="false" aria-controls="svc-support">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20v-4a10 10 0 0 1 20 0v4"/><rect x="5" y="19" width="6" height="9" rx="2"/><rect x="25" y="19" width="6" height="9" rx="2"/><path d="M28 28c0 2-2 4-6 4h-3"/></svg>
+            <span class="service-title">Tech Support</span>
+            <span class="service-punch">One number to call when things break.</span>
+            <span class="service-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="service-body" id="svc-support" hidden>
+            <div class="service-body-inner">
+              <p>Health checks, fixes and ongoing support for devices, accounts, backups, Wi-Fi and security.</p>
+              <ul><li>Remote and on-site cover</li><li>Backups and security basics</li><li>Monthly support plans available</li></ul>
+              <a class="service-cta" href="#pkg-support">See tech support options →</a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -357,151 +462,381 @@ footer a:hover { opacity: 1; text-decoration: underline; }
       <div class="sec-head">
         <p class="eyebrow">Packages and prices</p>
         <h2>Fixed prices, agreed in writing before we start</h2>
-        <p class="lede">Every package comes with a written scope, so you know exactly what you get and what it costs. Prices exclude VAT where applicable. Need something not listed? We quote it at our £450 day rate.</p>
-      </div>
-      <nav class="pkg-nav" aria-label="Package groups">
-        <a href="#pkg-automations">Automations</a>
-        <a href="#pkg-websites">Websites</a>
-        <a href="#pkg-pos">Point of sale</a>
-        <a href="#pkg-support">Tech support</a>
-        <a href="#retainers">Monthly support plans</a>
-      </nav>
-
-      <div class="pkg-group" id="pkg-automations">
-        <div class="pkg-intro">
-          <h3>Automations</h3>
-          <p>Stop copying data between systems. We connect your forms, inbox, CRM, calendar and accounts so the busywork happens by itself.</p>
-          <p class="note">Tool subscriptions (Make, Zapier, OpenAI and similar) are set up on your own account and billed to you directly, so you always own your workflows.</p>
-        </div>
-        <div class="pkgs">
-          <article class="pkg">
-            <div class="pkg-top"><h4>Quick Win</h4><div class="pkg-price">£750<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">1 week</span><span class="chip accent">30 days of fixes</span></div></div>
-            <div class="pkg-body">
-              <p>One workflow linking 2–3 tools you already use, such as web form to CRM to email.</p>
-              <ul><li>Built and tested workflow</li><li>One-page how-it-works guide</li><li>30 days of fixes included</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Automations: Quick Win">Enquire about Quick Win</a>
-            </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>Workflow Bundle</h4><div class="pkg-price">£2,950<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">3–4 weeks</span><span class="chip accent">30 days of fixes</span></div></div>
-            <div class="pkg-body">
-              <p>A half-day review of how your business runs, then up to five workflows built for it.</p>
-              <ul><li>Process map of your key tasks</li><li>Up to 5 workflows on Make or Zapier</li><li>Tool setup on your accounts</li><li>1-hour handover call</li><li>30 days of fixes included</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Automations: Workflow Bundle">Enquire about Workflow Bundle</a>
-            </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>AI &amp; Custom Integration</h4><div class="pkg-price">From £5,500<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">4–8 weeks</span><span class="chip accent">60 days of fixes</span></div></div>
-            <div class="pkg-body">
-              <p>Multi-system or AI-assisted builds, such as quote generation, reading documents or a chat assistant.</p>
-              <ul><li>Scoped specification</li><li>Build and testing</li><li>Full documentation</li><li>60 days of fixes included</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Automations: AI &amp; Custom Integration">Enquire about AI &amp; Custom</a>
-            </div>
-          </article>
-        </div>
+        <p class="lede">Every package comes with a written scope. Click any service to see what's included, then the price. Need something bespoke? We quote at our £450 day rate.</p>
       </div>
 
-      <div class="pkg-group" id="pkg-websites">
-        <div class="pkg-intro">
-          <h3>Websites</h3>
-          <p>Sites that load fast, work on every phone and turn visitors into enquiries. You can update them yourself.</p>
-          <p class="note">Hosting, domain renewals and ongoing updates are covered by our <a href="#retainers">monthly support plans</a>.</p>
-        </div>
-        <div class="pkgs">
-          <article class="pkg">
-            <div class="pkg-top"><h4>Starter Site</h4><div class="pkg-price">£1,495<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">2 weeks</span><span class="chip accent">1 revision round</span></div></div>
-            <div class="pkg-body">
-              <p>Up to 5 pages on a proven template. You supply the text and photos.</p>
-              <ul><li>Mobile-friendly design</li><li>Contact form</li><li>Google Business Profile link</li><li>Basic SEO setup</li><li>1 round of revisions</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Websites: Starter Site">Enquire about Starter Site</a>
+      <div class="pkg-accordion-row" id="pkg-automations">
+        <button class="pkg-cat-trigger" aria-expanded="false" aria-controls="pkg-automations-body">
+          <span class="pkg-cat-icon"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="10" height="8" rx="2"/><rect x="23" y="5" width="10" height="8" rx="2"/><rect x="13" y="24" width="10" height="8" rx="2"/><path d="M13 9h10M8 13v6a3 3 0 0 0 3 3h3M28 13v6a3 3 0 0 1-3 3h-3"/></svg></span>
+          <span class="pkg-cat-label"><span class="pkg-cat-name">Automations</span><span class="pkg-cat-tagline">Stop copying data between apps</span></span>
+          <span class="pkg-cat-count">3 packages</span>
+          <span class="pkg-cat-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="pkg-cat-body" id="pkg-automations-body" hidden>
+          <p class="pkg-cat-intro">Connect your forms, inbox, CRM and accounts so the busywork runs itself. Tool subscriptions sit on your own account.</p>
+          <div class="pkg-tier-row">
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-auto-1">
+                <span class="pkg-tier-name">Quick Win</span>
+                <span class="pkg-tier-hint">1 workflow · 1 week</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-auto-1" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>One workflow linking 2–3 tools you already use, such as web form to CRM to email.</p>
+                  <div class="pkg-meta"><span class="chip">1 week</span><span class="chip accent">30 days of fixes</span></div>
+                  <ul><li>Built and tested workflow</li><li>One-page how-it-works guide</li><li>30 days of fixes included</li></ul>
+                  <div class="pkg-tier-price">£750 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Automations: Quick Win">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>Business Site</h4><div class="pkg-price">£3,750<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">4–6 weeks</span><span class="chip accent">2 revision rounds</span></div></div>
-            <div class="pkg-body">
-              <p>6–12 pages with a custom design on WordPress or Webflow, so you can edit it yourself.</p>
-              <ul><li>Design mockup before build</li><li>2 rounds of revisions</li><li>Booking or quote form</li><li>Analytics and on-page SEO</li><li>1-hour training on editing your site</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Websites: Business Site">Enquire about Business Site</a>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-auto-2">
+                <span class="pkg-tier-name">Workflow Bundle</span>
+                <span class="pkg-tier-hint">Up to 5 workflows · 3–4 weeks</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-auto-2" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>A half-day review of how your business runs, then up to five workflows built for it.</p>
+                  <div class="pkg-meta"><span class="chip">3–4 weeks</span><span class="chip accent">30 days of fixes</span></div>
+                  <ul><li>Process map of your key tasks</li><li>Up to 5 workflows on Make or Zapier</li><li>Tool setup on your accounts</li><li>1-hour handover call</li></ul>
+                  <div class="pkg-tier-price">£2,950 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Automations: Workflow Bundle">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>Online Shop</h4><div class="pkg-price">From £6,500<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">6–8 weeks</span><span class="chip accent">Up to 100 products</span></div></div>
-            <div class="pkg-body">
-              <p>A complete online store on Shopify or WooCommerce, ready to take orders.</p>
-              <ul><li>Store design and build</li><li>Card payments and delivery rules</li><li>Product import (up to 100)</li><li>Stock sync with your till where relevant</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Websites: Online Shop">Enquire about Online Shop</a>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-auto-3">
+                <span class="pkg-tier-name">AI &amp; Custom Integration</span>
+                <span class="pkg-tier-hint">Multi-system builds · 4–8 weeks</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-auto-3" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>Multi-system or AI-assisted builds: quote generation, document reading or a chat assistant.</p>
+                  <div class="pkg-meta"><span class="chip">4–8 weeks</span><span class="chip accent">60 days of fixes</span></div>
+                  <ul><li>Scoped specification</li><li>Build and testing</li><li>Full documentation</li><li>60 days of fixes included</li></ul>
+                  <div class="pkg-tier-price">From £5,500 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Automations: AI &amp; Custom Integration">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
 
-      <div class="pkg-group" id="pkg-pos">
-        <div class="pkg-intro">
-          <h3>Point of sale</h3>
-          <p>From choosing the right off-the-shelf till to building one around the way you trade.</p>
-          <p class="note">Hardware is supplied by us at a small margin, or you can buy it direct. Bespoke systems carry a hosting and support fee of about £150 a month.</p>
-        </div>
-        <div class="pkgs">
-          <article class="pkg">
-            <div class="pkg-top"><h4>POS Setup</h4><div class="pkg-price">£950<small>+ hardware, ex VAT</small></div><div class="pkg-meta"><span class="chip">1–2 weeks</span><span class="chip accent">On-site install</span></div></div>
-            <div class="pkg-body">
-              <p>We pick and set up the right EPOS for you: Square, Lightspeed, Epos Now or similar.</p>
-              <ul><li>Independent system recommendation</li><li>Product or menu import</li><li>Hardware sourcing</li><li>On-site installation</li><li>Staff training session</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Point of sale: POS Setup">Enquire about POS Setup</a>
+      <div class="pkg-accordion-row" id="pkg-websites">
+        <button class="pkg-cat-trigger" aria-expanded="false" aria-controls="pkg-websites-body">
+          <span class="pkg-cat-icon"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="3"/><path d="M3 12h30M8 9h.01M11 9h.01M9 18h10M9 23h6M24 18h4v6h-4z"/></svg></span>
+          <span class="pkg-cat-label"><span class="pkg-cat-name">Websites</span><span class="pkg-cat-tagline">Fast, mobile-ready, yours to edit</span></span>
+          <span class="pkg-cat-count">3 packages</span>
+          <span class="pkg-cat-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="pkg-cat-body" id="pkg-websites-body" hidden>
+          <p class="pkg-cat-intro">Sites that load fast, work on every phone and turn visitors into enquiries. Hosting and updates covered by monthly plans.</p>
+          <div class="pkg-tier-row">
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-web-1">
+                <span class="pkg-tier-name">Starter Site</span>
+                <span class="pkg-tier-hint">Up to 5 pages · 2 weeks</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-web-1" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>Up to 5 pages on a proven template. You supply the text and photos.</p>
+                  <div class="pkg-meta"><span class="chip">2 weeks</span><span class="chip accent">1 revision round</span></div>
+                  <ul><li>Mobile-friendly design</li><li>Contact form</li><li>Google Business Profile link</li><li>Basic SEO setup</li></ul>
+                  <div class="pkg-tier-price">£1,495 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Websites: Starter Site">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>Connected POS</h4><div class="pkg-price">£2,950<small>+ hardware, ex VAT</small></div><div class="pkg-meta"><span class="chip">3–4 weeks</span><span class="chip accent">Xero / QuickBooks</span></div></div>
-            <div class="pkg-body">
-              <p>Everything in POS Setup, linked to your website, stock and accounts.</p>
-              <ul><li>Everything in POS Setup</li><li>Website and stock integration</li><li>Xero or QuickBooks link</li><li>Automatic daily sales report</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Point of sale: Connected POS">Enquire about Connected POS</a>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-web-2">
+                <span class="pkg-tier-name">Business Site</span>
+                <span class="pkg-tier-hint">6–12 pages · 4–6 weeks</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-web-2" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>Custom design on WordPress or Webflow — built so you can edit it yourself.</p>
+                  <div class="pkg-meta"><span class="chip">4–6 weeks</span><span class="chip accent">2 revision rounds</span></div>
+                  <ul><li>Design mockup before build</li><li>Booking or quote form</li><li>Analytics and on-page SEO</li><li>1-hour training session</li></ul>
+                  <div class="pkg-tier-price">£3,750 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Websites: Business Site">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>Bespoke POS</h4><div class="pkg-price">From £14,000<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">10–16 weeks</span><span class="chip accent">90 days of fixes</span></div></div>
-            <div class="pkg-body">
-              <p>A custom-built system for workflows no product fits: multi-site, unusual pricing or trade counters.</p>
-              <ul><li>Requirements workshop</li><li>Custom till app and admin dashboard</li><li>Installation and training</li><li>90 days of fixes included</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Point of sale: Bespoke POS">Enquire about Bespoke POS</a>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-web-3">
+                <span class="pkg-tier-name">Online Shop</span>
+                <span class="pkg-tier-hint">Up to 100 products · 6–8 weeks</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-web-3" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>A complete online store on Shopify or WooCommerce, ready to take orders.</p>
+                  <div class="pkg-meta"><span class="chip">6–8 weeks</span><span class="chip accent">Up to 100 products</span></div>
+                  <ul><li>Store design and build</li><li>Card payments and delivery rules</li><li>Product import (up to 100)</li><li>Stock sync where relevant</li></ul>
+                  <div class="pkg-tier-price">From £6,500 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Websites: Online Shop">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
 
-      <div class="pkg-group" id="pkg-support">
-        <div class="pkg-intro">
-          <h3>Tech support</h3>
-          <p>Help when something breaks, and a clear picture of what needs fixing before it does.</p>
-          <p class="note">The Health Check fee is credited in full against any monthly support plan you sign within 30 days.</p>
-        </div>
-        <div class="pkgs">
-          <article class="pkg">
-            <div class="pkg-top"><h4>Tech Health Check</h4><div class="pkg-price">£495<small>ex VAT</small></div><div class="pkg-meta"><span class="chip">1 week</span><span class="chip accent">Credited to a plan</span></div></div>
-            <div class="pkg-body">
-              <p>A review of your devices, accounts, backups, Wi-Fi, security basics and software spend.</p>
-              <ul><li>Written report</li><li>Red, amber and green priority list</li><li>Costed fixes for every issue</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Tech support: Tech Health Check">Book a Health Check</a>
+      <div class="pkg-accordion-row" id="pkg-cctv">
+        <button class="pkg-cat-trigger" aria-expanded="false" aria-controls="pkg-cctv-body">
+          <span class="pkg-cat-icon"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="20" height="12" rx="2"/><path d="M23 16l9-4.5V24.5L23 20"/><circle cx="13" cy="18" r="2.5"/></svg></span>
+          <span class="pkg-cat-label"><span class="pkg-cat-name">CCTV</span><span class="pkg-cat-tagline">HD cameras with remote access</span></span>
+          <span class="pkg-cat-count">3 packages</span>
+          <span class="pkg-cat-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="pkg-cat-body" id="pkg-cctv-body" hidden>
+          <p class="pkg-cat-intro">HD cameras, cloud storage and remote access — installed, configured and viewable from your phone on day one.</p>
+          <div class="pkg-tier-row">
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-cctv-1">
+                <span class="pkg-tier-name">Starter CCTV</span>
+                <span class="pkg-tier-hint">2–4 cameras · 1 day</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-cctv-1" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>HD cameras covering your key areas, with remote viewing on your phone.</p>
+                  <div class="pkg-meta"><span class="chip">1 day</span><span class="chip accent">Remote viewing</span></div>
+                  <ul><li>2–4 HD cameras, supplied and fitted</li><li>Remote viewing app set up</li><li>30 days of cloud storage included</li><li>Motion alerts configured</li></ul>
+                  <div class="pkg-tier-price">From £695 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="CCTV: Starter CCTV">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>Remote support</h4><div class="pkg-price">£75<small>per hour, ex VAT</small></div><div class="pkg-meta"><span class="chip">Next business day</span><span class="chip accent">1-hour minimum</span></div></div>
-            <div class="pkg-body">
-              <p>We fix a specific problem by phone or remote session.</p>
-              <ul><li>The fix itself</li><li>A short note of what was done</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Tech support: Ad-hoc remote support">Request remote support</a>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-cctv-2">
+                <span class="pkg-tier-name">Business CCTV</span>
+                <span class="pkg-tier-hint">4–8 cameras · 1–2 days</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-cctv-2" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>Full-site coverage with an NVR recorder for local backup alongside cloud storage.</p>
+                  <div class="pkg-meta"><span class="chip">1–2 days</span><span class="chip accent">NVR + cloud</span></div>
+                  <ul><li>4–8 cameras covering full site</li><li>Night vision and motion zones</li><li>NVR recorder for local backup</li><li>Everything in Starter CCTV</li></ul>
+                  <div class="pkg-tier-price">From £1,450 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="CCTV: Business CCTV">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
-          <article class="pkg">
-            <div class="pkg-top"><h4>On-site support</h4><div class="pkg-price">£95<small>per hour, ex VAT</small></div><div class="pkg-meta"><span class="chip">Within 2 business days</span><span class="chip accent">+ travel over 20 miles</span></div></div>
-            <div class="pkg-body">
-              <p>The same help, at your premises.</p>
-              <ul><li>The fix itself</li><li>A short note of what was done</li></ul>
-              <a class="btn btn-line" href="#enquire" data-package="Tech support: Ad-hoc on-site support">Request on-site support</a>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-cctv-3">
+                <span class="pkg-tier-name">Multi-Site or Advanced</span>
+                <span class="pkg-tier-hint">8+ cameras · custom</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-cctv-3" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>High-resolution or multi-site systems with advanced analytics and access control integration.</p>
+                  <div class="pkg-meta"><span class="chip">Custom</span><span class="chip accent">Annual service included</span></div>
+                  <ul><li>Multi-site or high-res system design</li><li>People counting and motion analytics</li><li>Integration with access control</li><li>Annual maintenance visit</li></ul>
+                  <div class="pkg-tier-price">From £3,500 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="CCTV: Multi-Site or Advanced">Get a quote</a>
+                </div>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
+
+      <div class="pkg-accordion-row" id="pkg-fire">
+        <button class="pkg-cat-trigger" aria-expanded="false" aria-controls="pkg-fire-body">
+          <span class="pkg-cat-icon"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 24H8l3-9V12a7 7 0 1 1 14 0v3l3 9z"/><path d="M15.3 24a3 3 0 0 0 5.4 0"/></svg></span>
+          <span class="pkg-cat-label"><span class="pkg-cat-name">Fire Alarm Systems</span><span class="pkg-cat-tagline">Compliant, certified, regularly serviced</span></span>
+          <span class="pkg-cat-count">3 packages</span>
+          <span class="pkg-cat-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="pkg-cat-body" id="pkg-fire-body" hidden>
+          <p class="pkg-cat-intro">BS 5839-compliant installations for any size of premises, with commissioning certificates and ongoing service contracts available.</p>
+          <div class="pkg-tier-row">
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-fire-1">
+                <span class="pkg-tier-name">Small Premises</span>
+                <span class="pkg-tier-hint">1–2 zones · 1 day</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-fire-1" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>A conventional system for small shops, offices or units, covering key zones.</p>
+                  <div class="pkg-meta"><span class="chip">1 day</span><span class="chip accent">Certificate included</span></div>
+                  <ul><li>1–2 zone conventional panel</li><li>Smoke and heat detectors</li><li>Manual call points and sounders</li><li>Commissioning certificate</li></ul>
+                  <div class="pkg-tier-price">From £850 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Fire Alarm Systems: Small Premises">Get a quote</a>
+                </div>
+              </div>
+            </div>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-fire-2">
+                <span class="pkg-tier-name">Business Premises</span>
+                <span class="pkg-tier-hint">3–6 zones · 2 days</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-fire-2" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>An addressable system for larger or multi-room premises, identifying exactly which detector triggered.</p>
+                  <div class="pkg-meta"><span class="chip">2 days</span><span class="chip accent">Addressable panel</span></div>
+                  <ul><li>3–6 zone addressable panel</li><li>Optical and heat detectors</li><li>Everything in Small Premises</li><li>Annual service contract available</li></ul>
+                  <div class="pkg-tier-price">From £2,200 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Fire Alarm Systems: Business Premises">Get a quote</a>
+                </div>
+              </div>
+            </div>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-fire-3">
+                <span class="pkg-tier-name">Multi-Zone or Complex</span>
+                <span class="pkg-tier-hint">6+ zones · custom</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-fire-3" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>Large or complex premises requiring a full system design, with links to sprinklers or access control.</p>
+                  <div class="pkg-meta"><span class="chip">Custom</span><span class="chip accent">Full docs pack</span></div>
+                  <ul><li>Full system design and specification</li><li>Interface with sprinklers or access control</li><li>Commissioning and documentation pack</li><li>Annual maintenance included first year</li></ul>
+                  <div class="pkg-tier-price">From £4,500 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Fire Alarm Systems: Multi-Zone or Complex">Get a quote</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-accordion-row" id="pkg-access">
+        <button class="pkg-cat-trigger" aria-expanded="false" aria-controls="pkg-access-body">
+          <span class="pkg-cat-icon"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="17" width="20" height="14" rx="2"/><path d="M13 17v-5a5 5 0 0 1 10 0v5"/><circle cx="18" cy="24" r="2"/><path d="M18 26v3"/></svg></span>
+          <span class="pkg-cat-label"><span class="pkg-cat-name">Access Control</span><span class="pkg-cat-tagline">Fobs, keypads and audit logs</span></span>
+          <span class="pkg-cat-count">3 packages</span>
+          <span class="pkg-cat-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="pkg-cat-body" id="pkg-access-body" hidden>
+          <p class="pkg-cat-intro">Fobs, keypads, intercoms and audit logs — control who gets in and when, and manage users remotely from a browser.</p>
+          <div class="pkg-tier-row">
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-access-1">
+                <span class="pkg-tier-name">Single Door</span>
+                <span class="pkg-tier-hint">1 entry point · 1 day</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-access-1" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>A fob or keypad reader on one door, with an audit log and up to 50 users programmed.</p>
+                  <div class="pkg-meta"><span class="chip">1 day</span><span class="chip accent">Up to 50 users</span></div>
+                  <ul><li>Fob, keypad or card reader fitted</li><li>Door strike or magnetic lock</li><li>Audit log of entries and exits</li><li>Up to 50 users programmed</li></ul>
+                  <div class="pkg-tier-price">From £595 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Access Control: Single Door">Get a quote</a>
+                </div>
+              </div>
+            </div>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-access-2">
+                <span class="pkg-tier-name">Multi-Door</span>
+                <span class="pkg-tier-hint">2–5 doors · 1–2 days</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-access-2" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>Multiple doors on a single controller, with time-zone rules and browser management.</p>
+                  <div class="pkg-meta"><span class="chip">1–2 days</span><span class="chip accent">Browser management</span></div>
+                  <ul><li>2–5 doors on one controller</li><li>Time-zone rules (e.g. staff hours)</li><li>Remote management via browser</li><li>Everything in Single Door</li></ul>
+                  <div class="pkg-tier-price">From £1,750 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Access Control: Multi-Door">Get a quote</a>
+                </div>
+              </div>
+            </div>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-access-3">
+                <span class="pkg-tier-name">Full Site</span>
+                <span class="pkg-tier-hint">5+ doors + intercom</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-access-3" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>A full-site system with video intercom, CCTV integration and a visitor management module.</p>
+                  <div class="pkg-meta"><span class="chip">Custom</span><span class="chip accent">Annual service included</span></div>
+                  <ul><li>5+ doors with video intercom</li><li>Integration with CCTV system</li><li>Visitor management module</li><li>Annual maintenance visit included</li></ul>
+                  <div class="pkg-tier-price">From £4,000 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Access Control: Full Site">Get a quote</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-accordion-row" id="pkg-support">
+        <button class="pkg-cat-trigger" aria-expanded="false" aria-controls="pkg-support-body">
+          <span class="pkg-cat-icon"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20v-4a10 10 0 0 1 20 0v4"/><rect x="5" y="19" width="6" height="9" rx="2"/><rect x="25" y="19" width="6" height="9" rx="2"/><path d="M28 28c0 2-2 4-6 4h-3"/></svg></span>
+          <span class="pkg-cat-label"><span class="pkg-cat-name">Tech Support</span><span class="pkg-cat-tagline">Help when something breaks</span></span>
+          <span class="pkg-cat-count">3 options</span>
+          <span class="pkg-cat-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="pkg-cat-body" id="pkg-support-body" hidden>
+          <p class="pkg-cat-intro">Health checks, fixes and cover for devices, accounts, backups, Wi-Fi and security. The Health Check fee is credited against any monthly plan signed within 30 days.</p>
+          <div class="pkg-tier-row">
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-sup-1">
+                <span class="pkg-tier-name">Tech Health Check</span>
+                <span class="pkg-tier-hint">1 week · credited to a plan</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-sup-1" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>A review of your devices, accounts, backups, Wi-Fi, security basics and software spend.</p>
+                  <div class="pkg-meta"><span class="chip">1 week</span><span class="chip accent">Credited to a plan</span></div>
+                  <ul><li>Written report</li><li>Red, amber and green priority list</li><li>Costed fixes for every issue</li></ul>
+                  <div class="pkg-tier-price">£495 <small>ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Tech support: Tech Health Check">Book a Health Check</a>
+                </div>
+              </div>
+            </div>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-sup-2">
+                <span class="pkg-tier-name">Remote Support</span>
+                <span class="pkg-tier-hint">Per hour · next business day</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-sup-2" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>We fix a specific problem by phone or remote session.</p>
+                  <div class="pkg-meta"><span class="chip">Next business day</span><span class="chip accent">1-hour minimum</span></div>
+                  <ul><li>The fix itself</li><li>A short note of what was done</li></ul>
+                  <div class="pkg-tier-price">£75 <small>per hour, ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Tech support: Ad-hoc remote support">Request remote support</a>
+                </div>
+              </div>
+            </div>
+            <div class="pkg-tier-item">
+              <button class="pkg-tier-trigger" aria-expanded="false" aria-controls="pkg-sup-3">
+                <span class="pkg-tier-name">On-Site Support</span>
+                <span class="pkg-tier-hint">Per hour · within 2 days</span>
+                <span class="pkg-tier-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="pkg-tier-body" id="pkg-sup-3" hidden>
+                <div class="pkg-tier-body-inner">
+                  <p>The same help, at your premises.</p>
+                  <div class="pkg-meta"><span class="chip">Within 2 business days</span><span class="chip accent">+ travel over 20 miles</span></div>
+                  <ul><li>The fix itself</li><li>A short note of what was done</li></ul>
+                  <div class="pkg-tier-price">£95 <small>per hour, ex VAT</small></div>
+                  <a class="btn btn-line" href="#enquire" data-package="Tech support: Ad-hoc on-site support">Request on-site support</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -510,31 +845,64 @@ footer a:hover { opacity: 1; text-decoration: underline; }
       <div class="sec-head">
         <p class="eyebrow">Monthly support plans</p>
         <h2>Your outsourced tech team, for a fixed monthly fee</h2>
-        <p class="lede">Each plan includes a bank of hours and a guaranteed response time, covering your website, automations, till and IT. It works out cheaper than ad-hoc support, and you always know who to call.</p>
+        <p class="lede">Each plan includes a bank of hours and a guaranteed response time. Click a plan to see what's included and the monthly cost.</p>
       </div>
-      <div class="tiers">
-        <article class="tier">
-          <div><h3>Essentials</h3><p class="best">For micro businesses after a website or POS project</p></div>
-          <div class="fee">£295<small> /month ex VAT</small></div>
-          <dl><dt>Hours included</dt><dd>4</dd><dt>Response time</dt><dd>Next business day</dd><dt>Users covered</dt><dd>Up to 5</dd></dl>
-          <ul><li>Website hosting, updates and backups</li><li>Remote support for your team</li><li>Help with POS software issues</li></ul>
-          <a class="btn btn-line" href="#enquire" data-package="Monthly plan: Essentials">Choose Essentials</a>
-        </article>
-        <article class="tier featured">
-          <span class="badge">Most popular</span>
-          <div><h3>Growth</h3><p class="best">For businesses of 10–25 staff wanting steady improvements</p></div>
-          <div class="fee">£695<small> /month ex VAT</small></div>
-          <dl><dt>Hours included</dt><dd>10</dd><dt>Response time</dt><dd>4 business hours</dd><dt>Users covered</dt><dd>Up to 15</dd></dl>
-          <ul><li>Everything in Essentials</li><li>One small automation or website change each month</li><li>Monthly report on what we did and what's next</li></ul>
-          <a class="btn btn-accent" href="#enquire" data-package="Monthly plan: Growth">Choose Growth</a>
-        </article>
-        <article class="tier">
-          <div><h3>Partner</h3><p class="best">For multi-site or fast-growing businesses</p></div>
-          <div class="fee">£1,450<small> /month ex VAT</small></div>
-          <dl><dt>Hours included</dt><dd>26</dd><dt>Response time</dt><dd>2 business hours, priority</dd><dt>Users covered</dt><dd>Up to 40</dd></dl>
-          <ul><li>Everything in Growth</li><li>Quarterly tech roadmap meeting</li><li>Monthly on-site visit</li><li>Supplier and licence management</li></ul>
-          <a class="btn btn-line" href="#enquire" data-package="Monthly plan: Partner">Choose Partner</a>
-        </article>
+      <div class="retainer-grid" id="retainer-group">
+
+        <div class="retainer-item">
+          <button class="retainer-trigger" aria-expanded="false" aria-controls="ret-essentials">
+            <div>
+              <div class="retainer-name">Essentials</div>
+              <div class="retainer-tagline">For micro businesses</div>
+            </div>
+            <span class="retainer-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="retainer-body" id="ret-essentials" hidden>
+            <div class="retainer-detail">
+              <div class="fee">£295<small> /month ex VAT</small></div>
+              <dl><dt>Hours</dt><dd>4 /month</dd><dt>Response</dt><dd>Next business day</dd><dt>Users</dt><dd>Up to 5</dd></dl>
+              <ul><li>Website hosting, updates and backups</li><li>Remote support for your team</li><li>Help with software and security issues</li></ul>
+              <a class="btn btn-line" href="#enquire" data-package="Monthly plan: Essentials">Choose Essentials</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="retainer-item retainer-featured">
+          <button class="retainer-trigger" aria-expanded="false" aria-controls="ret-growth">
+            <div>
+              <div class="retainer-name">Growth <span class="retainer-badge">Most popular</span></div>
+              <div class="retainer-tagline">For 10–25 staff businesses</div>
+            </div>
+            <span class="retainer-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="retainer-body" id="ret-growth" hidden>
+            <div class="retainer-detail">
+              <div class="fee">£695<small> /month ex VAT</small></div>
+              <dl><dt>Hours</dt><dd>10 /month</dd><dt>Response</dt><dd>4 business hours</dd><dt>Users</dt><dd>Up to 15</dd></dl>
+              <ul><li>Everything in Essentials</li><li>One small automation or website change each month</li><li>Monthly report on what we did and what's next</li></ul>
+              <a class="btn btn-accent" href="#enquire" data-package="Monthly plan: Growth">Choose Growth</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="retainer-item">
+          <button class="retainer-trigger" aria-expanded="false" aria-controls="ret-partner">
+            <div>
+              <div class="retainer-name">Partner</div>
+              <div class="retainer-tagline">For multi-site or fast-growing</div>
+            </div>
+            <span class="retainer-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="retainer-body" id="ret-partner" hidden>
+            <div class="retainer-detail">
+              <div class="fee">£1,450<small> /month ex VAT</small></div>
+              <dl><dt>Hours</dt><dd>26 /month</dd><dt>Response</dt><dd>2 hours, priority</dd><dt>Users</dt><dd>Up to 40</dd></dl>
+              <ul><li>Everything in Growth</li><li>Quarterly tech roadmap meeting</li><li>Monthly on-site visit</li><li>Supplier and licence management</li></ul>
+              <a class="btn btn-line" href="#enquire" data-package="Monthly plan: Partner">Choose Partner</a>
+            </div>
+          </div>
+        </div>
+
       </div>
       <div class="terms">
         <div><strong>3-month minimum</strong>Then rolling monthly with 30 days' notice.</div>
@@ -551,11 +919,23 @@ footer a:hover { opacity: 1; text-decoration: underline; }
         <p class="eyebrow">How we work</p>
         <h2>From first call to handover</h2>
       </div>
-      <ol class="steps">
-        <li><h3>Free discovery call</h3><p>A 30-minute chat about your business, what's slowing you down and what you want to fix first.</p></li>
-        <li><h3>Written scope and fixed quote</h3><p>You get a short statement of work: what we'll deliver, by when, and the fixed price. No surprises.</p></li>
-        <li><h3>Deposit, then we build</h3><p>A deposit secures your slot. We keep you updated as we go and you review before anything goes live.</p></li>
-        <li><h3>Handover and support</h3><p>Training, a plain-English guide and a fixes period, with a monthly plan available if you want us on call.</p></li>
+      <ol class="steps" id="steps-list">
+        <li class="step-item">
+          <button class="step-trigger" aria-expanded="false" aria-controls="step-1">Free discovery call</button>
+          <div class="step-body" id="step-1" hidden><p>A 30-minute chat about your business, what's slowing you down and what you want to fix first.</p></div>
+        </li>
+        <li class="step-item">
+          <button class="step-trigger" aria-expanded="false" aria-controls="step-2">Written scope and fixed quote</button>
+          <div class="step-body" id="step-2" hidden><p>You get a short statement of work: what we'll deliver, by when, and the fixed price. No surprises.</p></div>
+        </li>
+        <li class="step-item">
+          <button class="step-trigger" aria-expanded="false" aria-controls="step-3">Deposit, then we build</button>
+          <div class="step-body" id="step-3" hidden><p>A deposit secures your slot. We keep you updated as we go and you review before anything goes live.</p></div>
+        </li>
+        <li class="step-item">
+          <button class="step-trigger" aria-expanded="false" aria-controls="step-4">Handover and support</button>
+          <div class="step-body" id="step-4" hidden><p>Training, a plain-English guide and a fixes period, with a monthly plan available if you want us on call.</p></div>
+        </li>
       </ol>
     </div>
   </section>
@@ -573,7 +953,7 @@ footer a:hover { opacity: 1; text-decoration: underline; }
       <div class="pains">
         <div class="pain"><span class="from">"Our website is years out of date"</span><span class="arrow">→</span><span class="to">A site that brings in enquiries</span></div>
         <div class="pain"><span class="from">"We retype every order into the accounts"</span><span class="arrow">→</span><span class="to">Sales that land in Xero by themselves</span></div>
-        <div class="pain"><span class="from">"The till doesn't know what's in stock"</span><span class="arrow">→</span><span class="to">Till, shop and stock in sync</span></div>
+        <div class="pain"><span class="from">"We have no CCTV or alarm system"</span><span class="arrow">→</span><span class="to">Cameras, alarms and access sorted</span></div>
         <div class="pain"><span class="from">"My nephew does our IT"</span><span class="arrow">→</span><span class="to">A support line that picks up</span></div>
       </div>
     </div>
@@ -590,12 +970,10 @@ footer a:hover { opacity: 1; text-decoration: underline; }
           <details open><summary>Do your prices include VAT?</summary><p>No. All prices are shown excluding VAT. If VAT applies, it is added at the standard rate and shown clearly on your quote and invoice.</p></details>
           <details><summary>How do deposits and payments work?</summary><p>Projects under £5,000 need a 50% deposit, with the balance on completion. Larger projects are split 40% / 30% / 30% across agreed milestones. Invoices are due within 14 days.</p></details>
           <details><summary>How are monthly plans billed?</summary><p>Monthly plans are invoiced in advance and paid by Direct Debit. There's a 3-month minimum, then you can cancel with 30 days' notice.</p></details>
-          <details><summary>What if I need something that isn't in a package?</summary><p>We scope it with you and quote a fixed price before work starts, based on our £450 day rate. Changes to an agreed scope are always quoted separately first.</p></details>
         </div>
         <div>
-          <details><summary>Can you deliver faster than the stated timeline?</summary><p>Often, yes. Rush delivery is available for an extra 25%, depending on our schedule.</p></details>
-          <details><summary>Who owns the website, workflows and code?</summary><p>You do, once paid. Tool subscriptions and hosting sit on your own accounts wherever possible, so you're never locked in.</p></details>
-          <details><summary>Where do you work?</summary><p>Remote work, websites and automations are available anywhere in the UK. On-site POS installs and support cover Greater Manchester and up to 30 miles around it.</p></details>
+          <details><summary>What if I need something that isn't in a package?</summary><p>We scope it with you and quote a fixed price before work starts, based on our £450 day rate. Changes to an agreed scope are always quoted separately first.</p></details>
+          <details><summary>Where do you work?</summary><p>Remote work, websites and automations are available anywhere in the UK. On-site security installs and IT support cover Greater Manchester and up to 30 miles around it.</p></details>
           <details><summary>Do you handle our data safely?</summary><p>Yes. We sign a data processing agreement with every client whose personal data we work with, use two-factor authentication throughout and follow UK GDPR.</p></details>
         </div>
       </div>
@@ -632,7 +1010,9 @@ footer a:hover { opacity: 1; text-decoration: underline; }
               <div class="checks" id="f-services">
                 <label><input type="checkbox" id="s-auto" name="services" value="Automations"> Automations</label>
                 <label><input type="checkbox" id="s-web" name="services" value="Website"> Website</label>
-                <label><input type="checkbox" id="s-pos" name="services" value="Point of sale"> Point of sale</label>
+                <label><input type="checkbox" id="s-cctv" name="services" value="CCTV"> CCTV</label>
+                <label><input type="checkbox" id="s-fire" name="services" value="Fire Alarm Systems"> Fire Alarms</label>
+                <label><input type="checkbox" id="s-access" name="services" value="Access Control"> Access Control</label>
                 <label><input type="checkbox" id="s-support" name="services" value="Tech support"> Tech support</label>
                 <label><input type="checkbox" id="s-plan" name="services" value="Monthly support plan"> Monthly plan</label>
                 <label><input type="checkbox" id="s-unsure" name="services" value="Not sure yet"> Not sure yet</label>
@@ -658,7 +1038,7 @@ footer a:hover { opacity: 1; text-decoration: underline; }
               </select>
             </div>
             <div class="field"><label for="f-postcode">Business postcode <span class="opt">(optional)</span></label><input id="f-postcode" name="postcode" autocomplete="postal-code" placeholder="For on-site work"></div>
-            <div class="field full"><label for="f-message">Tell us about the project or problem</label><textarea id="f-message" name="message" required placeholder="What's not working, what you'd like to happen, and any tools you already use (e.g. Square, Xero, WordPress)."></textarea><span class="err">A sentence or two is plenty.</span></div>
+            <div class="field full"><label for="f-message">Tell us about the project or problem</label><textarea id="f-message" name="message" required placeholder="What's not working, what you'd like to happen, and any tools you already use (e.g. Xero, WordPress)."></textarea><span class="err">A sentence or two is plenty.</span></div>
             <div class="field full"><label for="f-source">How did you hear about us? <span class="opt">(optional)</span></label><input id="f-source" name="source"></div>
             <div class="field full">
               <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required><span>I agree to Grace Solutions using these details to reply to my enquiry, as described in the <a href="#privacy">privacy notice</a>.</span></label>
@@ -704,11 +1084,19 @@ footer a:hover { opacity: 1; text-decoration: underline; }
   <div class="wrap">
     <div>
       <a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M21.5 11.2A7 7 0 1 0 23 17h-6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round"/></svg>Grace Solutions</a>
-      <p style="margin-top:14px;opacity:.8;max-width:40ch">Websites, automations, point of sale and tech support for UK small businesses.</p>
+      <p style="margin-top:14px;opacity:.8;max-width:40ch">Websites, automations, security systems and tech support for UK small businesses.</p>
     </div>
     <div>
       <h4>Services</h4>
-      <ul><li><a href="#pkg-automations">Automations</a></li><li><a href="#pkg-websites">Websites</a></li><li><a href="#pkg-pos">Point of sale</a></li><li><a href="#pkg-support">Tech support</a></li><li><a href="#retainers">Monthly support plans</a></li></ul>
+      <ul>
+        <li><a href="#pkg-automations">Automations</a></li>
+        <li><a href="#pkg-websites">Websites</a></li>
+        <li><a href="#pkg-cctv">CCTV</a></li>
+        <li><a href="#pkg-fire">Fire Alarm Systems</a></li>
+        <li><a href="#pkg-access">Access Control</a></li>
+        <li><a href="#pkg-support">Tech support</a></li>
+        <li><a href="#retainers">Monthly support plans</a></li>
+      </ul>
     </div>
     <div>
       <h4>Contact</h4>
@@ -719,11 +1107,74 @@ footer a:hover { opacity: 1; text-decoration: underline; }
 </footer>
 
 <script>
-/* ---------- FORM SETUP ----------
-   Submissions are emailed via Web3Forms (free, no server needed).
-   1. Go to web3forms.com, enter the inbox that should receive enquiries.
-   2. Paste the access key they email you between the quotes below.
-   Until a key is set, the form runs in preview mode and sends nothing. */
+/* ---------- ACCORDION ENGINE ---------- */
+(function () {
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function openPanel(trigger, body) {
+    body.removeAttribute("hidden");
+    if (!reducedMotion) {
+      body.style.maxHeight = "0px";
+      body.getBoundingClientRect();
+      body.style.maxHeight = body.scrollHeight + "px";
+      body.addEventListener("transitionend", function h() {
+        body.style.maxHeight = "";
+        body.removeEventListener("transitionend", h);
+      }, { once: true });
+    }
+    trigger.setAttribute("aria-expanded", "true");
+  }
+
+  function closePanel(trigger, body) {
+    if (reducedMotion) {
+      body.setAttribute("hidden", "");
+      trigger.setAttribute("aria-expanded", "false");
+      return;
+    }
+    body.style.maxHeight = body.scrollHeight + "px";
+    body.getBoundingClientRect();
+    body.style.maxHeight = "0px";
+    trigger.setAttribute("aria-expanded", "false");
+    body.addEventListener("transitionend", function h() {
+      body.setAttribute("hidden", "");
+      body.style.maxHeight = "";
+      body.removeEventListener("transitionend", h);
+    }, { once: true });
+  }
+
+  function makeAccordion(groupSel, triggerSel, single) {
+    var group = typeof groupSel === "string" ? document.querySelector(groupSel) : groupSel;
+    if (!group) return;
+    var triggers = group.querySelectorAll(triggerSel);
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        var isOpen = trigger.getAttribute("aria-expanded") === "true";
+        var bodyId = trigger.getAttribute("aria-controls");
+        var body = document.getElementById(bodyId);
+        if (!body) return;
+        if (single && !isOpen) {
+          triggers.forEach(function (t) {
+            if (t !== trigger && t.getAttribute("aria-expanded") === "true") {
+              closePanel(t, document.getElementById(t.getAttribute("aria-controls")));
+            }
+          });
+        }
+        if (isOpen) closePanel(trigger, body);
+        else openPanel(trigger, body);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    makeAccordion("#services .lines", ".service-trigger", true);
+    makeAccordion("#packages", ".pkg-cat-trigger", false);
+    makeAccordion("#packages", ".pkg-tier-trigger", false);
+    makeAccordion("#retainer-group", ".retainer-trigger", true);
+    makeAccordion("#steps-list", ".step-trigger", false);
+  });
+})();
+
+/* ---------- FORM SETUP ---------- */
 const FORM_CONFIG = {
   web3formsAccessKey: "31738ff6-3819-4a63-9261-611302414fdd",
   endpoint: "https://api.web3forms.com/submit",
@@ -733,9 +1184,16 @@ const FORM_CONFIG = {
 (function () {
   const form = document.getElementById("enquiry-form");
   const pkgSelect = document.getElementById("f-package");
-  const serviceMap = { "Automations": "s-auto", "Websites": "s-web", "Point of sale": "s-pos", "Tech support": "s-support", "Monthly plan": "s-plan" };
+  const serviceMap = {
+    "Automations": "s-auto",
+    "Websites": "s-web",
+    "CCTV": "s-cctv",
+    "Fire Alarm Systems": "s-fire",
+    "Access Control": "s-access",
+    "Tech support": "s-support",
+    "Monthly plan": "s-plan"
+  };
 
-  // Build the package list from the cards on the page so the two never drift apart.
   const groups = {};
   document.querySelectorAll("[data-package]").forEach(el => {
     const full = el.getAttribute("data-package");
@@ -749,7 +1207,6 @@ const FORM_CONFIG = {
     pkgSelect.appendChild(og);
   });
 
-  // Package buttons preselect the package and service in the form.
   document.addEventListener("click", e => {
     const btn = e.target.closest("[data-package]");
     if (!btn) return;
@@ -809,7 +1266,7 @@ const FORM_CONFIG = {
     e.preventDefault();
     const errBox = document.getElementById("f-error");
     errBox.hidden = true;
-    if (document.getElementById("f-website").value) return; // bot
+    if (document.getElementById("f-website").value) return;
     if (!validate()) { const first = form.querySelector(".field.invalid input, .field.invalid select, .field.invalid textarea"); if (first) first.focus(); return; }
     const d = collect();
     if (!FORM_CONFIG.web3formsAccessKey) { showDone(d, true); return; }
